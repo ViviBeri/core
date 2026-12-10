@@ -19,7 +19,10 @@ import pytest
 from pytest_homeassistant.typing import ClientSessionGenerator
 
 from homeassistant.components.hassio import DOMAIN
-from homeassistant.components.hassio.const import ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE
+from homeassistant.components.hassio.const import (
+    DATA_AUTO_UPDATE,
+    ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
@@ -1934,6 +1937,32 @@ async def _start_choice_flow(
         "description_placeholders": {"settings_url": "/config/updates"},
     }
     return client, data["flow_id"]
+
+
+@pytest.mark.usefixtures("all_setup_requests")
+async def test_auto_update_choice_aborts_if_integration_unloads(
+    hass: HomeAssistant,
+    supervisor_client: AsyncMock,
+    hass_client: ClientSessionGenerator,
+    issue_registry: ir.IssueRegistry,
+) -> None:
+    """Test an open repair safely aborts if the integration unloads."""
+    client, flow_id = await _start_choice_flow(
+        hass, supervisor_client, hass_client, issue_registry
+    )
+
+    resp = await client.post(
+        f"/api/repairs/issues/fix/{flow_id}", json={"next_step_id": "turn_on"}
+    )
+    assert resp.status == HTTPStatus.OK
+
+    hass.data.pop(DATA_AUTO_UPDATE)
+
+    resp = await client.post(f"/api/repairs/issues/fix/{flow_id}")
+    assert resp.status == HTTPStatus.OK
+    data = await resp.json()
+    assert data["type"] == "abort"
+    assert data["reason"] == "auto_update_unavailable"
 
 
 @pytest.mark.usefixtures("all_setup_requests")
