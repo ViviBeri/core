@@ -19,10 +19,7 @@ import pytest
 from pytest_homeassistant.typing import ClientSessionGenerator
 
 from homeassistant.components.hassio import DOMAIN
-from homeassistant.components.hassio.const import (
-    DATA_AUTO_UPDATE,
-    ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE,
-)
+from homeassistant.components.hassio.const import ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
