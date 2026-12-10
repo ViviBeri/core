@@ -57,6 +57,9 @@
   "issues": {
     "core_auto_update_choose": {
       "fix_flow": {
+        "abort": {
+          "auto_update_unavailable": "Automatic update settings are unavailable because the Supervisor integration is no longer loaded. Reopen the repair after it has finished loading."
+        },
         "step": {
           "init": {
             "description": "Home Assistant can install bug fix updates automatically, a few days after they are released and at night. Bug fix updates are the small updates within the monthly release you are already on, for example from 2026.10.1 to 2026.10.2. The monthly feature releases, for example 2026.11.0, still wait for you to install them. Home Assistant restarts during an update and is unavailable for a short while.\n\nChoose here, or turn automatic updates on and set the schedule in [Settings > System > Updates]({settings_url}).",
