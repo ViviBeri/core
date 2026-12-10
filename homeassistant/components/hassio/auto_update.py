@@ -255,6 +255,11 @@ class AutoUpdateManager:
         self._entry.async_on_unload(
             self._coordinator.async_add_listener(self._async_record_offered_version)
         )
+        self._entry.async_on_unload(
+            lambda: async_delete_issue(
+                self._hass, DOMAIN, ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE
+            )
+        )
         self._async_update_choice_issue()
         self._entry.async_on_unload(
             self._coordinator.async_add_listener(self._async_update_choice_issue)
@@ -306,11 +311,6 @@ class AutoUpdateManager:
             is_persistent=False,
             severity=IssueSeverity.WARNING,
             translation_key=ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE,
-        )
-        self._entry.async_on_unload(
-            lambda: async_delete_issue(
-                self._hass, DOMAIN, ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE
-            )
         )
 
     async def _async_entry_updated(
