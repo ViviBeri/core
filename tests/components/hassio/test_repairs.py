@@ -1956,7 +1956,8 @@ async def test_auto_update_choice_aborts_if_integration_unloads(
     )
     assert resp.status == HTTPStatus.OK
 
-    hass.data.pop(DATA_AUTO_UPDATE)
+    config_entry = hass.config_entries.async_entries(DOMAIN)[0]
+    assert await hass.config_entries.async_unload(config_entry.entry_id)
 
     resp = await client.post(f"/api/repairs/issues/fix/{flow_id}")
     assert resp.status == HTTPStatus.OK
