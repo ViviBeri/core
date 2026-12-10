@@ -301,10 +301,16 @@ class AutoUpdateManager:
             self._hass,
             DOMAIN,
             ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE,
+            config_entry_id=self._entry.entry_id,
             is_fixable=True,
             is_persistent=False,
             severity=IssueSeverity.WARNING,
             translation_key=ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE,
+        )
+        self._entry.async_on_unload(
+            lambda: async_delete_issue(
+                self._hass, DOMAIN, ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE
+            )
         )
 
     async def _async_entry_updated(
