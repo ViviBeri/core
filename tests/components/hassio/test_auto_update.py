@@ -317,12 +317,30 @@ async def test_choice_asked(
     hass: HomeAssistant, issue_registry: ir.IssueRegistry
 ) -> None:
     """Test an installation that has not chosen yet is asked through a repair."""
-    await _setup_hassio(hass)
+    config_entry = await _setup_hassio(hass)
 
     issue = issue_registry.async_get_issue(DOMAIN, ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE)
     assert issue is not None
     assert issue.is_fixable
     assert not issue.is_persistent
+    assert issue.config_entry_id == config_entry.entry_id
+
+
+async def test_choice_removed_when_integration_unloads(
+    hass: HomeAssistant, issue_registry: ir.IssueRegistry
+) -> None:
+    """Test the automatic update repair is removed when hassio unloads."""
+    config_entry = await _setup_hassio(hass)
+
+    assert issue_registry.async_get_issue(DOMAIN, ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE)
+
+    assert await hass.config_entries.async_unload(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert (
+        issue_registry.async_get_issue(DOMAIN, ISSUE_KEY_CORE_AUTO_UPDATE_CHOOSE)
+        is None
+    )
 
 
 @pytest.mark.parametrize("enabled", [True, False])
