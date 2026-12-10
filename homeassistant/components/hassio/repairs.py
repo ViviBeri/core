@@ -285,7 +285,9 @@ class AutoUpdateChoiceRepairFlow(RepairsFlow):
         """Turn automatic updates on."""
         if user_input is None:
             return self._async_confirm("turn_on")
-        self.hass.data[DATA_AUTO_UPDATE].async_set_enabled(True)
+        if (manager := self.hass.data.get(DATA_AUTO_UPDATE)) is None:
+            return self.async_abort(reason="auto_update_unavailable")
+        manager.async_set_enabled(True)
         return self.async_create_entry(data={})
 
     async def async_step_keep_off(
@@ -294,7 +296,9 @@ class AutoUpdateChoiceRepairFlow(RepairsFlow):
         """Keep automatic updates off."""
         if user_input is None:
             return self._async_confirm("keep_off")
-        self.hass.data[DATA_AUTO_UPDATE].async_set_enabled(False)
+        if (manager := self.hass.data.get(DATA_AUTO_UPDATE)) is None:
+            return self.async_abort(reason="auto_update_unavailable")
+        manager.async_set_enabled(False)
         return self.async_create_entry(data={})
 
 
