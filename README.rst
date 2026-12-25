@@ -34,4 +34,4 @@ of a component, check the `Home Assistant help section <https://home-assistant.i
 
 ## Daily repository maintenance
 
-<!-- DAILY_MAINTENANCE_TIMESTAMP -->2026-12-24 14:36:24 IST<!-- /DAILY_MAINTENANCE_TIMESTAMP -->
+<!-- DAILY_MAINTENANCE_TIMESTAMP -->2026-12-25 14:47:44 IST<!-- /DAILY_MAINTENANCE_TIMESTAMP -->
